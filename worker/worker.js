@@ -31,10 +31,12 @@ const API_SECURITY_HEADERS = {
   "Cache-Control": "no-store",
   "Content-Security-Policy": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
   "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin",
   "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
+  "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
 
 /* ========================================================================
@@ -284,7 +286,7 @@ export default {
     }
 
     const contentLength = Number(request.headers.get("Content-Length") ?? 0);
-    if (!Number.isFinite(contentLength) || contentLength > 4096) {
+    if (!Number.isFinite(contentLength) || contentLength < 0 || contentLength > 4096) {
       return json({ error: "payload_too_large" }, 413, cors);
     }
 

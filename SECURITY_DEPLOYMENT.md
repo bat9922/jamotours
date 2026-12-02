@@ -42,11 +42,14 @@ Transform Rules** for `mongoru.jp/*` and `www.mongoru.jp/*`:
 | `X-Frame-Options` | `DENY` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | `camera=(), geolocation=(), microphone=(), payment=(), usb=()` |
+| `Content-Security-Policy` | `base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests` |
 
-Start the Content Security Policy in **Report-Only** mode first, because this
-static WordPress export contains inline scripts. Monitor violations, remove
-unused scripts, then enforce a policy that permits only the specific first- and
-third-party origins actually used. Do not use `*` in `script-src`.
+The baseline CSP above is compatible with the current static WordPress export
+and may be enforced immediately. For a future `script-src` or `connect-src`
+policy, start in **Report-Only** mode: the export contains inline scripts.
+Monitor violations, remove unused scripts, then enforce a policy that permits
+only the specific first- and third-party origins actually used. Do not use `*`
+in `script-src`.
 
 Add a Cloudflare WAF rate-limiting rule for the Worker route: block or
 Managed Challenge a client that exceeds **10 requests in 60 seconds**. The
@@ -72,5 +75,6 @@ or this repository.
    token returns `403`.
 3. Send one booking and one contact-form test. Both must reject an incomplete
    hCaptcha response.
-4. Inspect response headers for the five headers in the table above.
+4. Inspect response headers for every header in the table above, including the
+   enforced baseline Content Security Policy.
 5. Check Cloudflare Analytics and Google/Gemini billing alerts weekly.
