@@ -30,7 +30,6 @@
     "name": "モンゴル現地旅行社アルタンツアー",
     "url": "https://mongoru.jp/",
     "telephone": "+976-8510-9922",
-    "email": "info@mongoru.jp",
     "knowsLanguage": ["ja", "mn"]
   }
 }
@@ -544,7 +543,7 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
     <div class="jg__endTel">
       ウランバートル本社　<a href="tel:+97685109922">976-8510-9922</a><br>
       日本連絡先　<a href="tel:+817091819922">070-9181-9922</a><br>
-      <a href="mailto:info@mongoru.jp">メールでお問い合わせ</a>
+      <a href="/contact/#form_contact-form">お問い合わせフォーム</a>
     </div>
     <div class="jg__endCta">
       <a class="jg__btn jg__btn--p" href="/contact/">お問い合わせ・連絡先</a>
@@ -568,8 +567,9 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
 (function () {
   var ACCESS_KEY = 'e2b0a2c1-488e-473e-a9d4-4d3fa86a1021';
   var API_URL    = 'https://api.web3forms.com/submit';
-  var MAILTO     = 'info@mongoru.jp';
-  var MAIL_LABEL = 'メールでお問い合わせ';
+  var CONTACT_FORM_URL   = '/contact/#form_contact-form';
+  var CONTACT_FORM_LABEL = 'お問い合わせフォーム';
+  function contactFormLink() { return '<a href="' + CONTACT_FORM_URL + '">' + CONTACT_FORM_LABEL + '</a>'; }
 
   var form = document.getElementById('bkForm');
   if (!form) { return; }
@@ -686,12 +686,9 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
     var total   = num('bkAdult') + num('bkChild') + num('bkInfant');
     var subject = 'お問い合わせ・無料見積もり（' + name + ' 様）';
 
-    /* キー未設定のあいだはメールソフトを開く方式で動かす */
+    /* キー未設定時は共通のお問い合わせフォームへ案内する */
     if (!ACCESS_KEY) {
-      say('ok', '<b>メールソフトを開きます。</b><br>開いたメールの内容をご確認のうえ、そのまま送信してください。メールソフトが開かない場合は、お手数ですが <a href="mailto:' + MAILTO + '">' + MAIL_LABEL + '</a> までお送りください。');
-      window.location.href = 'mailto:' + MAILTO +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines());
+      say('bad', '<b>予約フォームを利用できません。</b><br>お手数ですが ' + contactFormLink() + ' からお問い合わせください。');
       return;
     }
 
@@ -733,18 +730,18 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
           setErr('bkMail2', 'bkMail2Err', false);
           setErr('bkAdult', 'bkPplErr', false);
           setErr('bkAgree', 'bkAgreeErr', false);
-          say('ok', '<b>送信が完了しました。ありがとうございます。</b><br>ご入力いただいたメールアドレス宛に、24時間以内に日程案とお見積りをお返しいたします。しばらく経っても届かない場合は、迷惑メールフォルダをご確認のうえ <a href="mailto:' + MAILTO + '">' + MAIL_LABEL + '</a> までご連絡ください。');
+          say('ok', '<b>送信が完了しました。ありがとうございます。</b><br>ご入力いただいたメールアドレス宛に、24時間以内に日程案とお見積りをお返しいたします。しばらく経っても届かない場合は、迷惑メールフォルダをご確認のうえ ' + contactFormLink() + ' からご連絡ください。');
           return;
         }
         if (res.status === 429) {
-          say('bad', '<b>送信が混み合っています。</b><br>お手数ですが、しばらく経ってからもう一度お試しください。お急ぎの場合は <a href="mailto:' + MAILTO + '">' + MAIL_LABEL + '</a> までお送りください。');
+          say('bad', '<b>送信が混み合っています。</b><br>お手数ですが、しばらく経ってからもう一度お試しください。お急ぎの場合は ' + contactFormLink() + ' からお問い合わせください。');
           return;
         }
         var msg = apiMessage(res.json);
-        say('bad', '<b>送信に失敗しました。</b><br>お手数ですが <a href="mailto:' + MAILTO + '">' + MAIL_LABEL + '</a> まで直接お送りください。' + (msg ? '<br><span style="font-size:13px">（' + msg + '）</span>' : ''));
+        say('bad', '<b>送信に失敗しました。</b><br>お手数ですが ' + contactFormLink() + ' からお問い合わせください。' + (msg ? '<br><span style="font-size:13px">（' + msg + '）</span>' : ''));
       })
       .catch(function () {
-        say('bad', '<b>送信できませんでした。</b><br>通信環境をご確認のうえ、もう一度お試しください。繰り返し失敗する場合は <a href="mailto:' + MAILTO + '">' + MAIL_LABEL + '</a> まで直接お送りください。');
+        say('bad', '<b>送信できませんでした。</b><br>通信環境をご確認のうえ、もう一度お試しください。繰り返し失敗する場合は ' + contactFormLink() + ' からお問い合わせください。');
       })
       .then(function () { btn.disabled = false; btn.textContent = '送信'; });
   });
@@ -771,7 +768,7 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
 				</div>
 				<div class="elementor-element elementor-element-d26b7ed elementor-widget elementor-widget-heading" data-id="d26b7ed" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h2 class="elementor-heading-title elementor-size-default"><a href="mailto:info@mongoru.jp">メールでお問い合わせ</a></h2>				</div>
+					<h2 class="elementor-heading-title elementor-size-default"><a href="/contact/#form_contact-form">お問い合わせフォーム</a></h2>				</div>
 				</div>
 				</div>
 					</div>
@@ -937,7 +934,7 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
 		<div class="elementor-element elementor-element-aa73d89 e-grid e-con-full e-con e-child" data-id="aa73d89" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-0006fa0 elementor-widget elementor-widget-text-editor" data-id="0006fa0" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
-									<p><strong>モンゴル現地旅行社アルタンツアー</strong><br />MN TOWER 10F, #1004, ULAANBAATAR, MONGOLIA<br />TEL:　976-8510-9922<br /><a href="mailto:info@mongoru.jp">メールでお問い合わせ</a></p><p><strong>日本連絡先：</strong><br />TEL:　070-9181-9922<br />FAX:　042-400-1646<br /><a href="mailto:info@mongoru.jp">メールでお問い合わせ</a></p>								</div>
+									<p><strong>モンゴル現地旅行社アルタンツアー</strong><br />MN TOWER 10F, #1004, ULAANBAATAR, MONGOLIA<br />TEL:　976-8510-9922<br /><a href="/contact/#form_contact-form">お問い合わせフォーム</a></p><p><strong>日本連絡先：</strong><br />TEL:　070-9181-9922<br />FAX:　042-400-1646<br /><a href="/contact/#form_contact-form">お問い合わせフォーム</a></p>								</div>
 				</div>
 				<div class="elementor-element elementor-element-7cb5012 elementor-align-right elementor-mobile-align-center elementor-button-info elementor-widget elementor-widget-button" data-id="7cb5012" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
 				<div class="elementor-widget-container">
