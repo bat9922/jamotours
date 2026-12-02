@@ -724,7 +724,6 @@ body .wp-site-blocks .is-style-overlay-dark :is(h1,h2,h3,h4,h5,h6,p,li,blockquot
 	
 </div>
 <div id="frm_field_6_container" class="frm_form_field form-field  f rm_fourth frm12 frm_first">
-	<div class="h-captcha" data-captcha="true"></div>
 	<div class="frm_submit frm_flex">
 <button class="frm_button_submit" type="submit"  >送信する</button>
 
@@ -746,10 +745,7 @@ body .wp-site-blocks .is-style-overlay-dark :is(h1,h2,h3,h4,h5,h6,p,li,blockquot
 <div class="ct-status" id="ctStatus" role="status" aria-live="polite"></div>
 </form>
 <script>
-/* お問い合わせフォーム ― Web3Forms 送信
-   このページの元のフォームは WordPress（Formidable Forms）宛に送信していましたが、
-   現在のサイトは静的サイトのため /wp-admin/admin-ajax.php は存在せず、送信が必ず
-   失敗していました。見た目と項目はそのままに、送信先だけを Web3Forms に変更しています。 */
+/* Web3Forms access keys are public form identifiers, not secret API keys. */
 (function () {
   var ACCESS_KEY = 'e2b0a2c1-488e-473e-a9d4-4d3fa86a1021';
   var API_URL    = 'https://api.web3forms.com/submit';
@@ -801,12 +797,6 @@ body .wp-site-blocks .is-style-overlay-dark :is(h1,h2,h3,h4,h5,h6,p,li,blockquot
 
     /* 自動投稿よけ（人には見えない項目） */
     if (val(F.trap)) { return; }
-    var captcha = form.querySelector('textarea[name="h-captcha-response"]');
-    if (!captcha || !captcha.value) {
-      say('bad', 'Please complete the security check before sending.');
-      return;
-    }
-
     var mail = val(F.mail);
     var okMail = MAILRX.test(mail);
     mark(F.mail, !okMail);
@@ -821,16 +811,14 @@ body .wp-site-blocks .is-style-overlay-dark :is(h1,h2,h3,h4,h5,h6,p,li,blockquot
 
     var payload = {
       access_key: ACCESS_KEY,
-      subject:    'お問い合わせ（' + (name ? name + ' 様' : 'お名前の記入なし') + '）',
-      from_name:  'mongoru.jp お問い合わせフォーム',
-      email:      mail,
-      botcheck:   false,
-      'h-captcha-response': captcha.value,
-      'お名前':          (name || '（記入なし）'),
-      'メールアドレス':   mail,
-      '電話番号':        (val(F.tel) || '（記入なし）'),
-      'お問い合わせ内容': (val(F.msg) || '（記入なし）'),
-      '送信元ページ':     '/contact/'
+      subject: 'お問い合わせ（' + (name ? name + ' 様' : 'お名前の記入なし') + '）',
+      from_name: 'mongoru.jp お問い合わせフォーム',
+      email: mail,
+      botcheck: false,
+      'お名前': name || '（記入なし）',
+      '電話番号': val(F.tel) || '（記入なし）',
+      'お問い合わせ内容': val(F.msg) || '（記入なし）',
+      '送信元ページ': '/contact/'
     };
 
     if (btn) { btn.disabled = true; btn.textContent = '送信中…'; }
@@ -1318,7 +1306,6 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </script>
 		
 			<script id="mongoru-custom-js" src="/wp-content/custom.js" defer></script>
-<script src="https://web3forms.com/client/script.js" async defer></script>
 <script src="/wp-content/security-config.js" defer></script>
 <script id="ai-chat-widget" src="/wp-content/ai-chat.js" defer></script>
 </body>

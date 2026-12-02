@@ -1,8 +1,7 @@
 # Security deployment checklist
 
-The code changes in this repository fail closed: the AI chat will reject a
-request unless the Cloudflare Turnstile secret and rate-limit binding are
-configured. Do these steps before deploying.
+The AI chat rejects a request unless the Cloudflare Turnstile secret and
+rate-limit binding are configured. Do these steps before deploying.
 
 ## 1. Configure Turnstile
 
@@ -58,14 +57,15 @@ upstream even if WAF settings are changed.
 
 ## 3. Protect the contact forms
 
-The booking and contact forms now require Web3Forms hCaptcha. In the
-Web3Forms dashboard, enable **hCaptcha** for access key
-`e2b0a2c1-488e-473e-a9d4-4d3fa86a1021` before publishing these changes.
+The booking and contact forms intentionally do not show a captcha, to keep the
+forms accessible for older visitors. They retain the hidden `botcheck` field
+and Web3Forms' server-side spam filtering. The Web3Forms access key is a public
+form identifier, not a secret API key.
 
-If the account is upgraded to Web3Forms Pro, also enable **Domain Restriction**
-for `mongoru.jp` and `www.mongoru.jp`; then configure its Cloudflare Turnstile
-option with a separate widget. Do not place any captcha secret in the browser
-or this repository.
+If the account is upgraded to Web3Forms Pro, enable **Domain Restriction** for
+`mongoru.jp` and `www.mongoru.jp` as a second layer. Do not collect passwords,
+identity numbers, payment-card data, or other sensitive information through
+these public forms.
 
 ## 4. Verify after deployment
 
@@ -73,8 +73,8 @@ or this repository.
    must complete before a response is returned.
 2. Confirm a direct Worker request without a valid `Origin` and Turnstile
    token returns `403`.
-3. Send one booking and one contact-form test. Both must reject an incomplete
-   hCaptcha response.
+3. Send one booking and one contact-form test and confirm that both arrive at
+   the recipient mailbox.
 4. Inspect response headers for every header in the table above, including the
    enforced baseline Content Security Policy.
 5. Check Cloudflare Analytics and Google/Gemini billing alerts weekly.

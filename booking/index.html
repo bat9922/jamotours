@@ -490,7 +490,6 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
 
     <!-- スパム対策（人には見えません。入力しないでください） -->
     <input type="checkbox" name="botcheck" id="bkBot" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="h-captcha" data-captcha="true"></div>
 
     <div class="bk__submit">
       <button class="bk__btn" type="submit" id="bkBtn">送信</button>
@@ -555,15 +554,7 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
 
 </main>
 <script>
-/* お問い合わせ・無料見積もりフォーム ― Web3Forms 送信
-   ──────────────────────────────────────────────────────────────
-   ACCESS_KEY に Web3Forms のアクセスキー（UUID）を設定してください。
-   https://web3forms.com/ で受信用メールアドレスを登録すると、キーがメールで届きます。
-   このキーは公開して問題のないものです（公式FAQ：Access key is public）。
-
-   キーが空のあいだは、入力内容を組み立ててお客様のメールソフトを開く方式で
-   動作します（サーバー不要のフォールバック）。
-   ────────────────────────────────────────────────────────────── */
+/* Web3Forms access keys are public form identifiers, not secret API keys. */
 (function () {
   var ACCESS_KEY = 'e2b0a2c1-488e-473e-a9d4-4d3fa86a1021';
   var API_URL    = 'https://api.web3forms.com/submit';
@@ -666,12 +657,6 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
     /* ハニーポット：人間は触れない項目。入っていれば黙って終了する */
     var bot = el('bkBot');
     if (bot && bot.checked) { return; }
-    var captcha = form.querySelector('textarea[name="h-captcha-response"]');
-    if (!captcha || !captcha.value) {
-      say('bad', 'Please complete the security check before sending.');
-      return;
-    }
-
     var bad = validate();
     if (bad.length) {
       say('bad', '<b>ご入力内容をご確認ください。</b><br>未入力または誤りのある項目がございます。');
@@ -684,31 +669,20 @@ textarea.bk__in{min-height:150px;line-height:1.85;resize:vertical}
     var mail    = el('bkMail').value.trim();
     var date    = el('bkDate').value;
     var total   = num('bkAdult') + num('bkChild') + num('bkInfant');
-    var subject = 'お問い合わせ・無料見積もり（' + name + ' 様）';
-
-    /* キー未設定時は共通のお問い合わせフォームへ案内する */
-    if (!ACCESS_KEY) {
-      say('bad', '<b>予約フォームを利用できません。</b><br>お手数ですが ' + contactFormLink() + ' からお問い合わせください。');
-      return;
-    }
-
-    /* Web3Forms は JSON 本文を受け取る。email は自動的に返信先になる */
     var payload = {
       access_key: ACCESS_KEY,
-      subject:    subject,
-      from_name:  'mongoru.jp お問い合わせフォーム',
-      email:      mail,
-      botcheck:   false,
-      'h-captcha-response': captcha.value,
-      'お名前':               name,
-      'メールアドレス':        mail,
+      subject: 'お問い合わせ・無料見積もり（' + name + ' 様）',
+      from_name: 'mongoru.jp お問い合わせフォーム',
+      email: mail,
+      botcheck: false,
+      'お名前': name,
       'ツアー参加人数（合計）': total + ' 名',
-      '大人（12歳以上）':      num('bkAdult') + ' 名',
-      '12歳未満':             num('bkChild') + ' 名',
-      '未就学児':             num('bkInfant') + ' 名',
-      'ツアーご希望日':        (date ? date : '未定'),
-      'お問い合わせ内容':      (el('bkMsg').value.trim() || '（記入なし）'),
-      '利用規約への同意':      '同意済み'
+      '大人（12歳以上）': num('bkAdult') + ' 名',
+      '12歳未満': num('bkChild') + ' 名',
+      '未就学児': num('bkInfant') + ' 名',
+      'ツアーご希望日': date || '未定',
+      'お問い合わせ内容': el('bkMsg').value.trim() || '（記入なし）',
+      '利用規約への同意': '同意済み'
     };
 
     btn.disabled = true;
@@ -1101,7 +1075,6 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/mongoru.jp\/wp-admin\/adm
 </script>
 <script id="elementor-pro-frontend-js" src="/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=3.6.5"></script>
 <script id="pro-preloaded-elements-handlers-js" src="/wp-content/plugins/elementor-pro/assets/js/preloaded-elements-handlers.min.js?ver=3.6.5"></script>
-<script src="https://web3forms.com/client/script.js" async defer></script>
 <script src="/wp-content/security-config.js" defer></script>
 <script id="ai-chat-widget" src="/wp-content/ai-chat.js" defer></script>
 <script id="mongoru-custom-js" src="/wp-content/custom.js" defer></script>
