@@ -346,6 +346,9 @@
         action: "ai_chat",
         theme: "light",
         size: "compact",
+        // Keep the chat compact. Cloudflare only shows the widget when it
+        // actually needs a visitor interaction to complete verification.
+        appearance: "interaction-only",
         callback: function (token) {
           turnstileToken = token;
           container.classList.add("is-verified");
