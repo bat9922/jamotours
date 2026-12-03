@@ -6,4 +6,4 @@
  * mongoru.jp and www.mongoru.jp. The Worker must receive the matching secret
  * as TURNSTILE_SECRET before this is deployed.
  */
-window.MONGORU_TURNSTILE_SITE_KEY = "";
+window.MONGORU_TURNSTILE_SITE_KEY = "0x4AAAAAAGdmC3p1j4FLqn84";

@@ -1,0 +1,23 @@
+# Local environment files and deployment secrets must never be committed.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# Private keys, certificates, and credential exports.
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_ed25519
+service-account*.json
+credentials*.json
+secrets/
+
+# Editor and operating-system files.
+.DS_Store
+Thumbs.db
