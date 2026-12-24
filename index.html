@@ -279,6 +279,7 @@ body .wp-site-blocks .is-style-overlay-dark :is(h1,h2,h3,h4,h5,h6,p,li,blockquot
 			}
 		</style>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">			<link rel="stylesheet" id="mongoru-custom-css" href="/wp-content/custom.css" media="all">
+<link rel="stylesheet" id="jamo-tour-search-css" href="/wp-content/tour-search.css" media="all">
 <meta name="description" content="モンゴル現地旅行会社アルタンツアーの公式サイト。乗馬、ゴビ砂漠、フラワーハイキング、遊牧民ホームステイ、シベリア鉄道など日本語ガイド付きツアーを20年以上の実績で手配します。オーダーメイド、航空券・ホテル予約、法人・団体旅行もお任せください。" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ja_JP" />
@@ -584,6 +585,21 @@ a.jgmap__pin:hover .jgmap__name,a.jgmap__pin:focus-visible .jgmap__name{
 日本窓口のサポートでモンゴルツアーへ出発しよう。<br>
 モンゴルと日本の架け橋となる専門店mongoru.jpへようこそ！
 </h2>				</div>
+				</div>
+				<div class="jamo-tour-finder" data-tour-finder>
+					<label class="jamo-tour-finder__label" for="tour-finder-input">キーワードでツアーを探す</label>
+					<form class="jamo-tour-finder__form" data-tour-finder-form role="search">
+						<div class="jamo-tour-finder__field">
+							<svg class="jamo-tour-finder__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+							<input class="jamo-tour-finder__input" id="tour-finder-input" data-tour-finder-input type="search" placeholder="例：テレルジ、乗馬、ゴビ、温泉" autocomplete="off" aria-autocomplete="list" aria-controls="tour-finder-results" aria-expanded="false">
+							<button class="jamo-tour-finder__clear" data-tour-finder-clear type="button" aria-label="検索語を消去">×</button>
+						</div>
+						<button class="jamo-tour-finder__submit" type="submit">検索</button>
+					</form>
+					<p class="jamo-tour-finder__help">ツアー名、体験、行き先から探せます。検索結果をクリックして詳細をご覧ください。</p>
+					<div class="jamo-tour-finder__chips" aria-label="人気の検索語"><span>人気：</span><button class="jamo-tour-finder__chip" type="button" data-tour-finder-chip>テレルジ</button><button class="jamo-tour-finder__chip" type="button" data-tour-finder-chip>乗馬</button><button class="jamo-tour-finder__chip" type="button" data-tour-finder-chip>ゴビ</button><button class="jamo-tour-finder__chip" type="button" data-tour-finder-chip>温泉</button><button class="jamo-tour-finder__chip" type="button" data-tour-finder-chip>世界遺産</button></div>
+					<div class="jamo-tour-finder__results" data-tour-finder-results id="tour-finder-results" role="region" aria-label="ツアー検索結果"><span class="jamo-tour-finder__status" data-tour-finder-status></span><ul class="jamo-tour-finder__list" data-tour-finder-list role="listbox"></ul></div>
+					<span class="jamo-tour-finder__live" data-tour-finder-live aria-live="polite"></span>
 				</div>
 		<div class="elementor-element elementor-element-3bbb716 e-con-full e-flex e-con e-child" data-id="3bbb716" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-e82c36f e-n-tabs-mobile elementor-widget elementor-widget-n-tabs" data-id="e82c36f" data-element_type="widget" data-e-type="widget" data-settings="{&quot;tabs_justify_horizontal&quot;:&quot;center&quot;,&quot;tabs_justify_horizontal_tablet&quot;:&quot;start&quot;,&quot;horizontal_scroll&quot;:&quot;disable&quot;}" data-widget_type="nested-tabs.default">
@@ -1545,6 +1561,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 //# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
 </script>
 						<script id="mongoru-custom-js" src="/wp-content/custom.js" defer></script>
+<script id="jamo-tour-search-js" src="/wp-content/tour-search.js" defer></script>
 
 
 <script src="/wp-content/security-config.js" defer></script>
